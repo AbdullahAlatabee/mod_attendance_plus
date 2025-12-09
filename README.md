@@ -1,4 +1,4 @@
-# 🎓 Attendance Plus - Moodle Plugin
+#  Attendance Plus - Moodle Plugin
 ## Complete Production-Ready Attendance Management System
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
@@ -7,7 +7,7 @@
 
 ---
 
-## 📊 Project Status: PRODUCTION READY
+##  Project Status: PRODUCTION READY
 
 **Version:** 1.0.0  
 **Release Date:** December 8, 2025  
@@ -16,47 +16,47 @@
 
 ---
 
-## ✨ Features
+##  Features
 
 ### Core Functionality
-- ✅ **Session Management** - Create single or recurring sessions
-- ✅ **Multiple Recording Methods**
+-  **Session Management** - Create single or recurring sessions
+-  **Multiple Recording Methods**
   - Manual (teacher marks attendance)
   - QR Code (dynamic, time-limited)
   - Secret Key
   - Geolocation (GPS-based)
   - Mobile app integration
-- ✅ **Anti-Cheating Mechanisms**
+-  **Anti-Cheating Mechanisms**
   - Dynamic QR regeneration
   - IP address tracking
   - Geolocation logging
   - Duplicate detection
   - Manual review system
-- ✅ **Comprehensive Reporting**
+-  **Comprehensive Reporting**
   - Student reports
   - Session reports
   - Course reports
   - Export to CSV/Excel/PDF
-- ✅ **Gradebook Integration**
+-  **Gradebook Integration**
   - Automatic grade synchronization
   - Percentage-based grading
-- ✅ **Privacy Compliance**
+-  **Privacy Compliance**
   - Full GDPR support
   - Data export/delete
-- ✅ **Multi-language Support**
+-  **Multi-language Support**
   - English
   - Arabic (RTL)
 
 ### Technical Features
-- ✅ **REST API** - 20 endpoints for mobile apps
-- ✅ **Security** - CSRF protection, capability checks, SQL injection prevention
-- ✅ **Responsive UI** - Works on desktop, tablet, mobile
-- ✅ **Accessibility** - WCAG 2.1 compliant
-- ✅ **Performance** - Optimized database queries, caching
+-  **REST API** - 20 endpoints for mobile apps
+-  **Security** - CSRF protection, capability checks, SQL injection prevention
+-  **Responsive UI** - Works on desktop, tablet, mobile
+-  **Accessibility** - WCAG 2.1 compliant
+-  **Performance** - Optimized database queries, caching
 
 ---
 
-## 📦 Installation
+##  Installation
 
 ### Requirements
 - Moodle 4.5.0 or higher
@@ -90,7 +90,7 @@
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### For Teachers
 
@@ -127,7 +127,7 @@
 
 ---
 
-## 📖 Documentation
+##  Documentation
 
 - [Installation Guide](docs/DEPLOYMENT.md)
 - [User Guide](README.md)
@@ -137,7 +137,7 @@
 
 ---
 
-## 🔧 Configuration
+##  Configuration
 
 ### Admin Settings
 
@@ -159,7 +159,7 @@ When creating an attendance activity:
 
 ---
 
-## 🌐 API Integration
+##  API Integration
 
 ### Authentication
 
@@ -187,7 +187,7 @@ See [API Documentation](docs/openapi.yaml) for complete reference.
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ### Run PHPUnit Tests
 
@@ -209,7 +209,7 @@ vendor/bin/phpcs --standard=moodle mod/attendance_plus
 
 ---
 
-## 📊 Project Statistics
+##  Project Statistics
 
 | Metric | Value |
 |--------|-------|
@@ -224,7 +224,7 @@ vendor/bin/phpcs --standard=moodle mod/attendance_plus
 
 ---
 
-## 🗂️ Project Structure
+##  Project Structure
 
 ```
 mod_attendance_plus/
@@ -262,7 +262,7 @@ mod_attendance_plus/
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
@@ -286,13 +286,13 @@ composer cs
 
 ---
 
-## 📝 License
+##  License
 
 This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - Moodle Community
 - Original mod_attendance plugin authors
@@ -300,7 +300,7 @@ This project is licensed under the GNU General Public License v3.0 - see the [LI
 
 ---
 
-## 📞 Support
+##  Support
 
 - **GitHub Issues**: [Report a bug](https://github.com/AbdullahAlatabee/mod_attendance_plus/issues)
 - **Discussions**: [Ask a question](https://github.com/AbdullahAlatabee/mod_attendance_plus/discussions)
@@ -308,7 +308,7 @@ This project is licensed under the GNU General Public License v3.0 - see the [LI
 
 ---
 
-## 🎯 Roadmap
+##  Roadmap
 
 ### Version 1.1 (Q1 2026)
 - [ ] Biometric integration
@@ -327,13 +327,13 @@ This project is licensed under the GNU General Public License v3.0 - see the [LI
 
 ---
 
-## 📈 Changelog
+##  Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for a list of changes.
 
 ---
 
-## ⭐ Star History
+##  Star History
 
 If you find this project useful, please consider giving it a star on GitHub!
 
