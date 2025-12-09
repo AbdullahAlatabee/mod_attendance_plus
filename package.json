@@ -1,0 +1,36 @@
+{
+    "name": "moodle-mod-attendance-plus",
+    "version": "1.0.0",
+    "description": "Enhanced attendance management plugin for Moodle",
+    "main": "amd/build/main.min.js",
+    "scripts": {
+        "build": "grunt amd",
+        "watch": "grunt watch",
+        "lint": "eslint amd/src",
+        "test": "jest"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/yourusername/mod_attendance_plus.git"
+    },
+    "keywords": [
+        "moodle",
+        "attendance",
+        "qr-code",
+        "geolocation",
+        "education"
+    ],
+    "author": "Your Name <your@email.com>",
+    "license": "GPL-3.0-or-later",
+    "devDependencies": {
+        "eslint": "^8.0.0",
+        "grunt": "^1.5.0",
+        "grunt-contrib-watch": "^1.1.0",
+        "grunt-eslint": "^24.0.0",
+        "jest": "^29.0.0"
+    },
+    "dependencies": {
+        "chart.js": "^4.0.0",
+        "qrcode": "^1.5.0"
+    }
+}

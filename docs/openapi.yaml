@@ -1,0 +1,873 @@
+openapi: 3.0.0
+info:
+  title: Attendance Plus REST API
+  version: 1.0.0
+  description: |
+    Complete REST API documentation for the Attendance Plus Moodle plugin.
+    
+    This API allows external applications (mobile apps, integrations) to:
+    - Manage attendance sessions
+    - Record attendance (manual and self-service)
+    - Generate and verify QR codes
+    - Verify geolocation
+    - Access reports and statistics
+    - Manage statuses
+    - Review flagged records
+    - Access audit logs
+    
+    ## Authentication
+    All requests require a valid Moodle web service token passed as `wstoken` parameter.
+    
+    ## Base URL
+    ```
+    https://your-moodle.com/webservice/rest/server.php
+    ```
+    
+    ## Common Parameters
+    All requests must include:
+    - `wstoken`: Your web service token
+    - `wsfunction`: The function name (e.g., mod_attendance_plus_create_session)
+    - `moodlewsrestformat`: Response format (json recommended)
+
+  contact:
+    name: API Support
+    email: support@example.com
+  license:
+    name: GPL v3
+    url: https://www.gnu.org/licenses/gpl-3.0.html
+
+servers:
+  - url: https://your-moodle.com/webservice/rest/server.php
+    description: Production server
+  - url: https://dev.moodle.com/webservice/rest/server.php
+    description: Development server
+
+security:
+  - TokenAuth: []
+
+tags:
+  - name: Sessions
+    description: Session management operations
+  - name: Attendance
+    description: Attendance recording operations
+  - name: Reports
+    description: Report generation and export
+  - name: Statuses
+    description: Status management
+  - name: QR Code
+    description: QR code generation and verification
+  - name: Geolocation
+    description: Geolocation verification
+  - name: Admin
+    description: Administrative operations
+
+paths:
+  /mod_attendance_plus_create_session:
+    post:
+      tags:
+        - Sessions
+      summary: Create a new attendance session
+      description: Creates a new session with specified parameters
+      operationId: createSession
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: attendanceid
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Attendance activity ID
+        - name: sessdate
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Session date (Unix timestamp)
+        - name: duration
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Duration in seconds
+        - name: sessiontype
+          in: query
+          schema:
+            type: string
+            enum: [inperson, online, hybrid]
+            default: inperson
+        - name: description
+          in: query
+          schema:
+            type: string
+        - name: allowself
+          in: query
+          schema:
+            type: integer
+            enum: [0, 1]
+            default: 0
+        - name: qrenabled
+          in: query
+          schema:
+            type: integer
+            enum: [0, 1]
+        - name: geoenabled
+          in: query
+          schema:
+            type: integer
+            enum: [0, 1]
+        - name: locationlat
+          in: query
+          schema:
+            type: number
+            format: float
+        - name: locationlon
+          in: query
+          schema:
+            type: number
+            format: float
+        - name: locationradius
+          in: query
+          schema:
+            type: integer
+            default: 100
+      responses:
+        '200':
+          description: Session created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionCreateResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /mod_attendance_plus_get_sessions:
+    get:
+      tags:
+        - Sessions
+      summary: Get list of sessions
+      operationId: getSessions
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: attendanceid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: from
+          in: query
+          schema:
+            type: integer
+          description: Start date (Unix timestamp)
+        - name: to
+          in: query
+          schema:
+            type: integer
+          description: End date (Unix timestamp)
+      responses:
+        '200':
+          description: Sessions retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionsListResponse'
+
+  /mod_attendance_plus_get_session:
+    get:
+      tags:
+        - Sessions
+      summary: Get session details
+      operationId: getSession
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: sessionid
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Session details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+
+  /mod_attendance_plus_take_attendance:
+    post:
+      tags:
+        - Attendance
+      summary: Take attendance (manual)
+      description: Record attendance for multiple students
+      operationId: takeAttendance
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: sessionid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: records
+          in: query
+          required: true
+          schema:
+            type: string
+          description: JSON array of attendance records
+          example: '[{"userid":123,"statusid":1,"note":"Late arrival"}]'
+      responses:
+        '200':
+          description: Attendance recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceResponse'
+
+  /mod_attendance_plus_mark_own_attendance:
+    post:
+      tags:
+        - Attendance
+      summary: Mark own attendance (self-service)
+      operationId: markOwnAttendance
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: sessionid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: method
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [qr, key, geo]
+        - name: qrcode
+          in: query
+          schema:
+            type: string
+          description: QR code data (if method=qr)
+        - name: secretkey
+          in: query
+          schema:
+            type: string
+          description: Secret key (if method=key)
+        - name: latitude
+          in: query
+          schema:
+            type: number
+          description: GPS latitude (if method=geo)
+        - name: longitude
+          in: query
+          schema:
+            type: number
+          description: GPS longitude (if method=geo)
+        - name: accuracy
+          in: query
+          schema:
+            type: number
+          description: GPS accuracy in meters
+      responses:
+        '200':
+          description: Attendance marked successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SelfAttendanceResponse'
+
+  /mod_attendance_plus_generate_qr:
+    get:
+      tags:
+        - QR Code
+      summary: Generate QR code for session
+      operationId: generateQR
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: sessionid
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: QR code generated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QRCodeResponse'
+
+  /mod_attendance_plus_verify_qr:
+    post:
+      tags:
+        - QR Code
+      summary: Verify scanned QR code
+      operationId: verifyQR
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: sessionid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: qrdata
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: QR code verification result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QRVerifyResponse'
+
+  /mod_attendance_plus_verify_geolocation:
+    post:
+      tags:
+        - Geolocation
+      summary: Verify student geolocation
+      operationId: verifyGeolocation
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: sessionid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: latitude
+          in: query
+          required: true
+          schema:
+            type: number
+        - name: longitude
+          in: query
+          required: true
+          schema:
+            type: number
+        - name: accuracy
+          in: query
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Geolocation verification result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeoVerifyResponse'
+
+  /mod_attendance_plus_get_student_report:
+    get:
+      tags:
+        - Reports
+      summary: Get student attendance report
+      operationId: getStudentReport
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: attendanceid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: userid
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Student report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentReport'
+
+  /mod_attendance_plus_get_course_report:
+    get:
+      tags:
+        - Reports
+      summary: Get course attendance report
+      operationId: getCourseReport
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: attendanceid
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Course report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseReport'
+
+  /mod_attendance_plus_export_report:
+    get:
+      tags:
+        - Reports
+      summary: Export attendance report
+      operationId: exportReport
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: attendanceid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: format
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [csv, excel, pdf]
+        - name: userid
+          in: query
+          schema:
+            type: integer
+          description: Specific user (optional)
+      responses:
+        '200':
+          description: Export file URL
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExportResponse'
+
+  /mod_attendance_plus_get_statuses:
+    get:
+      tags:
+        - Statuses
+      summary: Get attendance statuses
+      operationId: getStatuses
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: attendanceid
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of statuses
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusesResponse'
+
+  /mod_attendance_plus_get_flagged:
+    get:
+      tags:
+        - Admin
+      summary: Get flagged attendance records
+      operationId: getFlagged
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: attendanceid
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Flagged records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FlaggedRecordsResponse'
+
+  /mod_attendance_plus_get_logs:
+    get:
+      tags:
+        - Admin
+      summary: Get audit logs
+      operationId: getLogs
+      parameters:
+        - $ref: '#/components/parameters/wstoken'
+        - $ref: '#/components/parameters/wsfunction'
+        - $ref: '#/components/parameters/moodlewsrestformat'
+        - name: attendanceid
+          in: query
+          schema:
+            type: integer
+        - name: from
+          in: query
+          schema:
+            type: integer
+        - name: to
+          in: query
+          schema:
+            type: integer
+        - name: action
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Audit logs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogsResponse'
+
+components:
+  securitySchemes:
+    TokenAuth:
+      type: apiKey
+      in: query
+      name: wstoken
+      description: Moodle web service token
+
+  parameters:
+    wstoken:
+      name: wstoken
+      in: query
+      required: true
+      schema:
+        type: string
+      description: Web service authentication token
+    wsfunction:
+      name: wsfunction
+      in: query
+      required: true
+      schema:
+        type: string
+      description: Web service function name
+    moodlewsrestformat:
+      name: moodlewsrestformat
+      in: query
+      required: true
+      schema:
+        type: string
+        enum: [json, xml]
+        default: json
+      description: Response format
+
+  schemas:
+    Session:
+      type: object
+      properties:
+        id:
+          type: integer
+        attendanceid:
+          type: integer
+        sessdate:
+          type: integer
+          description: Unix timestamp
+        duration:
+          type: integer
+          description: Duration in seconds
+        sessiontype:
+          type: string
+          enum: [inperson, online, hybrid]
+        description:
+          type: string
+        allowself:
+          type: boolean
+        qrenabled:
+          type: boolean
+        geoenabled:
+          type: boolean
+        locationlat:
+          type: number
+        locationlon:
+          type: number
+        locationradius:
+          type: integer
+        timecreated:
+          type: integer
+        timemodified:
+          type: integer
+
+    SessionCreateResponse:
+      type: object
+      properties:
+        sessionid:
+          type: integer
+        success:
+          type: boolean
+        message:
+          type: string
+
+    SessionsListResponse:
+      type: object
+      properties:
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Session'
+        total:
+          type: integer
+
+    AttendanceResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        recorded:
+          type: integer
+          description: Number of records saved
+        errors:
+          type: array
+          items:
+            type: string
+
+    SelfAttendanceResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        status:
+          type: string
+        flagged:
+          type: boolean
+
+    QRCodeResponse:
+      type: object
+      properties:
+        qrdata:
+          type: string
+          description: QR code data string
+        qrimage:
+          type: string
+          description: Base64 encoded QR image
+        expiresat:
+          type: integer
+          description: Expiration timestamp
+        ttl:
+          type: integer
+          description: Time to live in seconds
+
+    QRVerifyResponse:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        sessionid:
+          type: integer
+        message:
+          type: string
+
+    GeoVerifyResponse:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        distance:
+          type: number
+          description: Distance from session location in meters
+        message:
+          type: string
+
+    StudentReport:
+      type: object
+      properties:
+        userid:
+          type: integer
+        attendanceid:
+          type: integer
+        totalsessions:
+          type: integer
+        attended:
+          type: integer
+        absent:
+          type: integer
+        late:
+          type: integer
+        excused:
+          type: integer
+        percentage:
+          type: number
+        grade:
+          type: number
+        records:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttendanceRecord'
+
+    CourseReport:
+      type: object
+      properties:
+        attendanceid:
+          type: integer
+        totalsessions:
+          type: integer
+        totalstudents:
+          type: integer
+        averageattendance:
+          type: number
+        students:
+          type: array
+          items:
+            type: object
+            properties:
+              userid:
+                type: integer
+              fullname:
+                type: string
+              percentage:
+                type: number
+              grade:
+                type: number
+
+    AttendanceRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        sessionid:
+          type: integer
+        userid:
+          type: integer
+        statusid:
+          type: integer
+        status:
+          type: string
+        timetaken:
+          type: integer
+        source:
+          type: string
+          enum: [manual, qr, key, geo, api]
+        note:
+          type: string
+        flagged:
+          type: boolean
+
+    Status:
+      type: object
+      properties:
+        id:
+          type: integer
+        shortname:
+          type: string
+        description:
+          type: string
+        points:
+          type: integer
+        color:
+          type: string
+
+    StatusesResponse:
+      type: object
+      properties:
+        statuses:
+          type: array
+          items:
+            $ref: '#/components/schemas/Status'
+
+    ExportResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        url:
+          type: string
+          description: Download URL
+        filename:
+          type: string
+
+    FlaggedRecordsResponse:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/AttendanceRecord'
+              - type: object
+                properties:
+                  flagreason:
+                    type: string
+                  reviewed:
+                    type: boolean
+
+    LogsResponse:
+      type: object
+      properties:
+        logs:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+              userid:
+                type: integer
+              username:
+                type: string
+              action:
+                type: string
+              details:
+                type: string
+              ipaddress:
+                type: string
+              timecreated:
+                type: integer
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        errorcode:
+          type: string
+        message:
+          type: string
+
+  responses:
+    BadRequest:
+      description: Bad request - invalid parameters
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: Unauthorized - invalid or missing token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Forbidden - insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
