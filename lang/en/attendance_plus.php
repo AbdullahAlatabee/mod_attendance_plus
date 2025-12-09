@@ -417,3 +417,12 @@ $string['eventsessionupdated'] = 'Session updated';
 $string['eventsessiondeleted'] = 'Session deleted';
 $string['eventattendancetaken'] = 'Attendance taken';
 $string['eventattendancemarked'] = 'Attendance marked';
+
+// Tasks.
+$string['taskrefreshqr'] = 'Refresh QR codes';
+$string['taskgeneraterecurring'] = 'Generate recurring sessions';
+$string['tasksendreminders'] = 'Send session reminders';
+$string['taskcleanupdata'] = 'Cleanup old data';
+
+// Additional strings.
+$string['notmarked'] = 'Not marked';

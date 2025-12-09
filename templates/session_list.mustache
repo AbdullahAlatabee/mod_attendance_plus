@@ -1,0 +1,55 @@
+{{!
+    @template mod_attendance_plus/session_list
+
+    Session list template
+}}
+<div class="attendance-session-list">
+    <table class="generaltable table table-striped">
+        <thead>
+            <tr>
+                <th>{{#str}}date, mod_attendance_plus{{/str}}</th>
+                <th>{{#str}}time, mod_attendance_plus{{/str}}</th>
+                <th>{{#str}}duration, mod_attendance_plus{{/str}}</th>
+                <th>{{#str}}sessiontype, mod_attendance_plus{{/str}}</th>
+                <th>{{#str}}recordingmethod, mod_attendance_plus{{/str}}</th>
+                <th>{{#str}}actions{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#sessions}}
+            <tr class="{{#ispast}}past-session{{/ispast}}">
+                <td>{{sessiondate}}</td>
+                <td>{{sessiontime}}</td>
+                <td>{{duration}}</td>
+                <td>
+                    <span class="badge badge-info">{{sessiontype}}</span>
+                </td>
+                <td>
+                    <span class="badge badge-secondary">{{recordingmethod}}</span>
+                </td>
+                <td>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <a href="{{takeurl}}" class="btn btn-primary" title="{{#str}}takeattendance, mod_attendance_plus{{/str}}">
+                            <i class="fa fa-check"></i>
+                        </a>
+                        <a href="{{editurl}}" class="btn btn-secondary" title="{{#str}}edit{{/str}}">
+                            <i class="fa fa-edit"></i>
+                        </a>
+                        <a href="{{deleteurl}}" class="btn btn-danger" title="{{#str}}delete{{/str}}" 
+                           onclick="return confirm('{{#str}}sessionconfirmdelete, mod_attendance_plus{{/str}}');">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {{/sessions}}
+            {{^sessions}}
+            <tr>
+                <td colspan="6" class="text-center text-muted">
+                    {{#str}}nosessions, mod_attendance_plus{{/str}}
+                </td>
+            </tr>
+            {{/sessions}}
+        </tbody>
+    </table>
+</div>

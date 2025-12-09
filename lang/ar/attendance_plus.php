@@ -417,3 +417,12 @@ $string['eventsessionupdated'] = 'تم تحديث الجلسة';
 $string['eventsessiondeleted'] = 'تم حذف الجلسة';
 $string['eventattendancetaken'] = 'تم تسجيل الحضور';
 $string['eventattendancemarked'] = 'تم تعليم الحضور';
+
+// المهام.
+$string['taskrefreshqr'] = 'تحديث رموز QR';
+$string['taskgeneraterecurring'] = 'إنشاء الجلسات المتكررة';
+$string['tasksendreminders'] = 'إرسال تذكيرات الجلسات';
+$string['taskcleanupdata'] = 'تنظيف البيانات القديمة';
+
+// نصوص إضافية.
+$string['notmarked'] = 'غير مسجل';

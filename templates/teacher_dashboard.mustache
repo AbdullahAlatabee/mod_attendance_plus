@@ -1,0 +1,131 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+}}
+{{!
+    @template mod_attendance_plus/teacher_dashboard
+
+    Teacher dashboard template
+
+    Context variables required for this template:
+    * attendance - Attendance instance
+    * stats - Statistics object
+    * upcomingsessions - Array of upcoming sessions
+    * recentactivity - Array of recent activities
+}}
+<div class="attendance-dashboard teacher-dashboard">
+    <div class="row">
+        <!-- Statistics Cards -->
+        <div class="col-md-3 mb-3">
+            <div class="card stats-card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h3>{{stats.totalsessions}}</h3>
+                    <p>{{#str}}totalsessions, mod_attendance_plus{{/str}}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card stats-card bg-success text-white">
+                <div class="card-body text-center">
+                    <h3>{{stats.totalstudents}}</h3>
+                    <p>{{#str}}totalstudents, mod_attendance_plus{{/str}}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card stats-card bg-info text-white">
+                <div class="card-body text-center">
+                    <h3>{{stats.averageattendance}}%</h3>
+                    <p>{{#str}}averageattendance, mod_attendance_plus{{/str}}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3">
+            <div class="card stats-card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h3>{{stats.flaggedrecords}}</h3>
+                    <p>{{#str}}flaggedrecords, mod_attendance_plus{{/str}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h4>{{#str}}quickactions, mod_attendance_plus{{/str}}</h4>
+        </div>
+        <div class="card-body">
+            <div class="btn-group" role="group">
+                <a href="{{config.wwwroot}}/mod/attendance_plus/sessions.php?id={{cm.id}}" class="btn btn-primary">
+                    <i class="fa fa-calendar"></i> {{#str}}sessions, mod_attendance_plus{{/str}}
+                </a>
+                <a href="{{config.wwwroot}}/mod/attendance_plus/editsession.php?id={{cm.id}}" class="btn btn-success">
+                    <i class="fa fa-plus"></i> {{#str}}addsession, mod_attendance_plus{{/str}}
+                </a>
+                <a href="{{config.wwwroot}}/mod/attendance_plus/report.php?id={{cm.id}}" class="btn btn-info">
+                    <i class="fa fa-chart-bar"></i> {{#str}}reports, mod_attendance_plus{{/str}}
+                </a>
+                <a href="{{config.wwwroot}}/mod/attendance_plus/statuses.php?id={{cm.id}}" class="btn btn-secondary">
+                    <i class="fa fa-cog"></i> {{#str}}statuses, mod_attendance_plus{{/str}}
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Sessions -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h4>{{#str}}upcomingsessions, mod_attendance_plus{{/str}}</h4>
+        </div>
+        <div class="card-body">
+            {{#upcomingsessions}}
+            <div class="session-list-item {{#isactive}}active{{/isactive}}">
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>{{sessiondate}}</strong> - {{sessiontime}}
+                        <br>
+                        <small>{{sessiontype}} | {{duration}}</small>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        <a href="{{takeurl}}" class="btn btn-sm btn-primary">
+                            {{#str}}takeattendance, mod_attendance_plus{{/str}}
+                        </a>
+                        <a href="{{editurl}}" class="btn btn-sm btn-secondary">
+                            {{#str}}edit{{/str}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {{/upcomingsessions}}
+            {{^upcomingsessions}}
+            <p class="text-muted">{{#str}}nosessions, mod_attendance_plus{{/str}}</p>
+            {{/upcomingsessions}}
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card">
+        <div class="card-header">
+            <h4>{{#str}}recentactivity, mod_attendance_plus{{/str}}</h4>
+        </div>
+        <div class="card-body">
+            {{#recentactivity}}
+            <div class="activity-item">
+                <small class="text-muted">{{timeago}}</small>
+                <p>{{description}}</p>
+            </div>
+            {{/recentactivity}}
+            {{^recentactivity}}
+            <p class="text-muted">{{#str}}norecords, mod_attendance_plus{{/str}}</p>
+            {{/recentactivity}}
+        </div>
+    </div>
+</div>

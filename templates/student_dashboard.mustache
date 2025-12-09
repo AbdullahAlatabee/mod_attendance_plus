@@ -1,0 +1,94 @@
+{{!
+    @template mod_attendance_plus/student_dashboard
+
+    Student dashboard template
+}}
+<div class="attendance-dashboard student-dashboard">
+    <!-- Attendance Summary Card -->
+    <div class="card mb-3">
+        <div class="card-header bg-primary text-white">
+            <h4>{{#str}}yourattendance, mod_attendance_plus{{/str}}</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 text-center">
+                    <h2 class="text-primary">{{stats.percentage}}%</h2>
+                    <p>{{#str}}attendancepercentage, mod_attendance_plus{{/str}}</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <h2 class="text-success">{{stats.present}}</h2>
+                    <p>{{#str}}present, mod_attendance_plus{{/str}}</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <h2 class="text-warning">{{stats.late}}</h2>
+                    <p>{{#str}}late, mod_attendance_plus{{/str}}</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <h2 class="text-danger">{{stats.absent}}</h2>
+                    <p>{{#str}}absent, mod_attendance_plus{{/str}}</p>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="progress attendance-progress mt-3">
+                <div class="progress-bar {{progressclass}}" role="progressbar" style="width: {{stats.percentage}}%">
+                    {{stats.percentage}}%
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Sessions -->
+    {{#activesessions}}
+    <div class="card mb-3 border-success">
+        <div class="card-header bg-success text-white">
+            <h4>{{#str}}markattendance, mod_attendance_plus{{/str}}</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>{{sessiondate}}</strong> - {{sessiontime}}</p>
+            <p>{{description}}</p>
+            <a href="{{markurl}}" class="btn btn-success btn-lg">
+                <i class="fa fa-check"></i> {{#str}}markattendance, mod_attendance_plus{{/str}}
+            </a>
+        </div>
+    </div>
+    {{/activesessions}}
+
+    <!-- Upcoming Sessions -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h4>{{#str}}upcomingsessions, mod_attendance_plus{{/str}}</h4>
+        </div>
+        <div class="card-body">
+            {{#upcomingsessions}}
+            <div class="session-list-item">
+                <div class="row">
+                    <div class="col-md-8">
+                        <strong>{{sessiondate}}</strong> - {{sessiontime}}
+                        <br>
+                        <small>{{sessiontype}} | {{duration}}</small>
+                    </div>
+                    <div class="col-md-4 text-right">
+                        {{#yourstatus}}
+                        <span class="badge {{statusclass}}">{{yourstatus}}</span>
+                        {{/yourstatus}}
+                        {{^yourstatus}}
+                        <span class="badge badge-secondary">{{#str}}notmarked, mod_attendance_plus{{/str}}</span>
+                        {{/yourstatus}}
+                    </div>
+                </div>
+            </div>
+            {{/upcomingsessions}}
+            {{^upcomingsessions}}
+            <p class="text-muted">{{#str}}nosessions, mod_attendance_plus{{/str}}</p>
+            {{/upcomingsessions}}
+        </div>
+    </div>
+
+    <!-- View Full Report -->
+    <div class="text-center">
+        <a href="{{reporturl}}" class="btn btn-primary">
+            <i class="fa fa-chart-line"></i> {{#str}}viewreport, mod_attendance_plus{{/str}}
+        </a>
+    </div>
+</div>
